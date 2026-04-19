@@ -1,0 +1,27 @@
+.new-grave-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+  margin: 24px auto;
+  padding: 28px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.new-grave-form h1 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.new-grave-form input,
+.new-grave-form select,
+.new-grave-form button {
+  width: 100%;
+}
+
+.new-grave-form button[type="submit"] {
+  margin-top: 8px;
+}

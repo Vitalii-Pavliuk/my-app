@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import { getProjectName, getProjectLanguages } from "../api/projects/route";
 import { useSession } from "next-auth/react";
 import { useState, useEffect } from "react";
+import "./page.css";
 
 export default function AddGrave() {
   const { data: session } = useSession();
@@ -63,7 +64,7 @@ export default function AddGrave() {
     );
   } else {
     return (
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form className="new-grave-form" onSubmit={handleSubmit(onSubmit)}>
         <h1>{session.user?.name}</h1>
         <select {...register("projectName", { required: true })} data-testid="select">
           <option value="">Select a project</option>
@@ -78,7 +79,7 @@ export default function AddGrave() {
         <input {...register("causeOfDeath", { required: true })} placeholder="causeOfDeath" />
         <input type="date" {...register("diedAt", { required: true })} placeholder="diedAt" />
 
-        <button type="submit">Create user</button>
+        <button type="submit">Create project</button>
       </form>
     );
   }

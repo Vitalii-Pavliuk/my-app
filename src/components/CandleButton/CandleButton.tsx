@@ -18,14 +18,16 @@ export const CandleButton = ({ graveId, initialCandles }: Props) => {
   const handleCandle = async () => {
     if (!username) return alert("Увійдіть щоб запалити свічку");
     if (hasLit) return;
+    if (window.confirm("Candles cost 50 UAH. I was too lazy to build a payment system, so if you click “OK” you’ll be redirected to a page where you can send the money. If you click “Cancel”… well, that’s disappointing")) {
+    window.open("https://www.privat24.ua/send/j1hmy");
+    }
 
-
-const res = await fetch(`/api/graveyard/${graveId}`, {
-  method: "PATCH",
-  body: JSON.stringify({
-    addCandle: true,
-  }),
-});
+    const res = await fetch(`/api/graveyard/${graveId}`, {
+    method: "PATCH",
+    body: JSON.stringify({
+      addCandle: true,
+    }),
+  });
 
 
     if (res.ok) {
@@ -36,7 +38,7 @@ const res = await fetch(`/api/graveyard/${graveId}`, {
 
   return (
     <button onClick={handleCandle} disabled={hasLit}>
-      🕯️ {candles.length} {hasLit ? "" : "Запалити свічку"}
+     {hasLit ? " Ви вже запалили свічку! Кількість свічок" : "Запалити свічку"} 🕯️ {candles.length} 
     </button>
   );
 };

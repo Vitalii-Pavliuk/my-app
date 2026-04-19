@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { createUser, getUsers } from "../../lib/api/users";
 import { useEffect, useState } from "react";
 import { User } from "@/types/grave";
+import "./User.css";
 
 type FormData = {
   name: string;
@@ -51,17 +52,17 @@ useEffect(() => {
 
   return (
     <>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form className="user-form" onSubmit={handleSubmit(onSubmit)}>
         <input {...register("name")} placeholder="Name" />
 
         <input {...register("email")} placeholder="Email" />
 
-        <button type="submit">Create user</button>
+        <button type="submit"></button>
       </form>
 
-      <div>
+      <div className="user-list">
         {users.map((user) => (
-          <div key={user._id}>
+          <div className="user-list-item" key={user._id}>
             <p>Name: {user.name}</p>
             <p>Email: {user.email}</p>
           </div>

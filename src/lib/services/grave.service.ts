@@ -25,3 +25,22 @@ export const getUserGraves = async (userName: string): Promise<Grave[] | null> =
   const grave = await GraveModel.find({userName: userName}).lean().exec();
   return grave as unknown as Grave[];
 };
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  export const getGravesByLang = async (req: any): Promise<Grave[] | null> => {
+    await dbConnect();
+
+    const { searchParams } = new URL(req.url);
+    const tech = searchParams.get("tech");
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const query: any = {};
+
+    if (tech) {
+      query.languages = tech;
+    }
+
+    const grave = await GraveModel.find(query);
+
+    return grave as unknown as Grave[];
+  } 

@@ -41,3 +41,15 @@ export async function deleteGrave(id: string): Promise<Grave[]> {
   return res.json();
 }
 
+export async function getTechnologies(): Promise<string[]> {
+  const res = await fetch("/api/technologies");
+  if (!res.ok) throw new Error("Failed to fetch technologies");
+  return res.json();
+}
+
+export async function getGraveyardByTech(tech: string): Promise<Grave[]> {
+  const url = tech ? `/api/graveyard?tech=${encodeURIComponent(tech)}` : "/api/graveyard";
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("Failed to fetch graveyard");
+  return res.json();
+}

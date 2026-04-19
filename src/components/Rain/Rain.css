@@ -1,0 +1,29 @@
+.rain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+  background-color: grey;
+}
+
+.rain .drop {
+  position: absolute;
+  top: -10vh;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(transparent, rgba(174, 194, 224, 0.6));
+  will-change: transform;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(115vh);
+  }
+}

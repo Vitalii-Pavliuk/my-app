@@ -1,5 +1,7 @@
 import { dbConnect } from "../../../lib/db";
 import Grave from "../../../lib/models/Grave";
+import { getGravesByLang } from "@/lib/services/grave.service";
+import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
   try {
@@ -42,4 +44,9 @@ export async function POST(req: Request) {
       { status: 500 }
     );
   }
+}
+
+export async function GET(req: Request) {
+  const graves = await getGravesByLang(req);
+  return NextResponse.json(graves);
 }

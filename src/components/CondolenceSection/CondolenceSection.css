@@ -1,0 +1,45 @@
+.condolence-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.condolence-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.condolence-form textarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+}
+
+.condolence-form button {
+  align-self: flex-start;
+}
+
+.condolence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.condolence-list li {
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+.condolence-list strong {
+  color: var(--accent);
+  margin-right: 6px;
+}

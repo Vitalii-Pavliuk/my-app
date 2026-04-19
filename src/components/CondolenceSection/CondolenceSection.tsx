@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useSession } from "next-auth/react";
 import { Comment } from "../../types/grave";
 import { useForm } from "react-hook-form";
+import "./CondolenceSection.css";
 
 interface Props {
   graveId: string;
@@ -41,8 +42,8 @@ export const CondolenceSection = ({ graveId, initialCondolence }: Props) => {
   };
 
   return (
-    <div>
-      <form onSubmit={handleSubmit(onSubmit)}>
+    <div className="condolence-section">
+      <form className="condolence-form" onSubmit={handleSubmit(onSubmit)}>
         <textarea
           {...register("comment", { required: "Введіть текст коментаря" })}
           placeholder="Залишити коментар..."
@@ -50,7 +51,7 @@ export const CondolenceSection = ({ graveId, initialCondolence }: Props) => {
         <button type="submit">Відправити</button>
       </form>
 
-      <ul>
+      <ul className="condolence-list">
         {condolence.map((c, i) => (
           <li key={i}>
             <strong>{c.commentator}:</strong> {c.comment}

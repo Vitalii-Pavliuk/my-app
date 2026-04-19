@@ -4,6 +4,7 @@ import { useSession } from "next-auth/react";
 import { useState, useEffect } from "react";
 import { Grave } from "../../types/grave";
 import { deleteGrave } from "../../lib/api/graveyard";
+import "./page.css";
 
 export default function GravePage() {
   const { data: session } = useSession();
@@ -29,13 +30,13 @@ export default function GravePage() {
 }
 
   return (
-    <div>
-{graves.map((grave) => (
-  <div key={grave._id}>
-    {grave.projectName}
-    <button onClick={() => handleDelete(grave._id)}>Видалити</button>
-  </div>
-))}
+    <div className="users-graveyard">
+      {graves.map((grave) => (
+        <div className="users-graveyard-item" key={grave._id}>
+          {grave.projectName}
+          <button onClick={() => handleDelete(grave._id)}>Видалити</button>
+        </div>
+      ))}
     </div>
   );
 }
